@@ -1,0 +1,39 @@
+plugins {
+    id 'base'
+    id 'dev.architectury.loom' version '1.10.455' apply false
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+
+    group = 'io.github.betterskeletons'
+    version = '1.0.0'
+    base.archivesName = "better-skeletons-${name}-1.20.1"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+    sourceSets.main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+
+    dependencies {
+        minecraft 'com.mojang:minecraft:1.20.1'
+        mappings loom.officialMojangMappings()
+    }
+
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching(['fabric.mod.json', 'META-INF/mods.toml']) {
+            expand(version: project.version)
+        }
+    }
+}
+
+tasks.named('assemble') { dependsOn ':fabric:assemble', ':forge:assemble' }

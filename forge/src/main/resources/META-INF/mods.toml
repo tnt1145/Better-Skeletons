@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="better_skeletons"
+version="${version}"
+displayName="更好的骷髅"
+displayTest="IGNORE_ALL_VERSION"
+description="骷髅会越过掩体曲射，骑兵与步兵组成巡逻队。"
+
+[[dependencies.better_skeletons]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.29,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.better_skeletons]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "better_skeletons",
+  "version": "${version}",
+  "name": "更好的骷髅",
+  "description": "骷髅会越过掩体曲射，骑兵与步兵组成巡逻队。",
+  "environment": "*",
+  "mixins": ["better_skeletons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "=1.20.1",
+    "java": ">=17"
+  }
+}

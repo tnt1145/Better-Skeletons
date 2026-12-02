@@ -1,0 +1,8 @@
+dependencies {
+    forge 'net.minecraftforge:forge:1.20.1-47.4.29'
+}
+
+loom {
+    mixin.defaultRefmapName = 'better_skeletons.refmap.json'
+    forge.mixinConfig 'better_skeletons.mixins.json'
+}
