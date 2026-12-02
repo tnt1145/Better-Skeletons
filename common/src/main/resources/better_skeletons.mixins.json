@@ -5,8 +5,10 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "better_skeletons.refmap.json",
   "mixins": [
+    "AbstractArrowMixin",
     "AbstractSkeletonMixin",
     "CommandsMixin",
+    "HurtByTargetGoalMixin",
     "NearestAttackableTargetGoalMixin",
     "ServerLevelMixin",
     "SkeletonHorseMixin"

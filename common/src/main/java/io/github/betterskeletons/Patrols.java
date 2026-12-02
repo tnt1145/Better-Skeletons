@@ -32,6 +32,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class Patrols {
     public static final String MOUNT_TAG = "better_skeletons.mount";
+    public static final String PATROL_ARROW_TAG = "better_skeletons.patrol_arrow";
     private static final String MEMBER_TAG = "better_skeletons.patrol.";
     private static final Map<ServerLevel, Patrols> LEVELS = new WeakHashMap<>();
     private static final int SIZE = 8;
@@ -211,8 +212,18 @@ public final class Patrols {
         return group;
     }
 
+    public static boolean isPatrolSkeleton(Entity entity) {
+        return entity instanceof Skeleton skeleton && membership(skeleton) != null;
+    }
+
+    public static boolean isPatrolAlly(Entity entity) {
+        return isPatrolSkeleton(entity)
+                || entity instanceof SkeletonHorse horse && horse.getTags().contains(MOUNT_TAG);
+    }
+
     static LivingEntity validTarget(Skeleton skeleton, LivingEntity target) {
         if (target == null || !target.isAlive() || !skeleton.canAttack(target)
+                || isPatrolSkeleton(skeleton) && isPatrolAlly(target)
                 || target instanceof Player player && (player.isCreative() || player.isSpectator())) {
             return null;
         }

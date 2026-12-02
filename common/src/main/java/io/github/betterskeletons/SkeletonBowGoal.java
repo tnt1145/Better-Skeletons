@@ -109,6 +109,9 @@ public final class SkeletonBowGoal extends Goal {
     private boolean shoot(Vec3 velocity) {
         var bow = skeleton.getItemInHand(bowHand());
         AbstractArrow arrow = ProjectileUtil.getMobArrow(skeleton, skeleton.getProjectile(bow), 1.0F);
+        if (Patrols.isPatrolSkeleton(skeleton)) {
+            arrow.addTag(Patrols.PATROL_ARROW_TAG);
+        }
         Vec3 origin = BowTrajectory.origin(skeleton);
         arrow.setPos(origin.x, origin.y, origin.z);
         arrow.shoot(velocity.x, velocity.y, velocity.z, (float) velocity.length(), 0);
